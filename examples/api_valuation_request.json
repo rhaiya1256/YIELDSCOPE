@@ -1,0 +1,20 @@
+{
+  "isin": "IN0000000000",
+  "bondTerms": {
+    "faceValue": 10000,
+    "annualCouponRatePercent": 8,
+    "couponPaymentsPerYear": 1,
+    "remainingCouponPeriods": 5
+  },
+  "features": {
+    "previous_yield_pct": 7.6,
+    "previous_price_rs": 14.0611,
+    "previous_total_trade_value_lakhs": 0.18,
+    "days_since_previous_trade": 1,
+    "prior_observation_count": 5,
+    "prior_5obs_mean_yield_pct": 7.56,
+    "prior_5obs_std_yield_pct": 0.0223606798,
+    "prior_5obs_mean_price_rs": 14.19106,
+    "prior_5obs_mean_trade_value_lakhs": 0.758
+  }
+}

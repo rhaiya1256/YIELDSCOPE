@@ -1,0 +1,58 @@
+services:
+  ml-service:
+    build:
+      context: .
+      dockerfile: python_service/Dockerfile
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  java-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      YIELDSCOPE_ML_URL: http://ml-service:8000
+    depends_on:
+      ml-service:
+        condition: service_healthy
+
+  # Runs one representative POST automatically so `docker compose up --build`
+  # demonstrates the complete Java -> Python -> model -> pricing path.
+  smoke-test:
+    image: curlimages/curl:8.12.1
+    depends_on:
+      java-api:
+        condition: service_started
+    volumes:
+      - ./examples/api_valuation_request.json:/tmp/api_valuation_request.json:ro
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -eu
+        echo "Waiting for the YIELDSCOPE API..."
+        attempts=0
+        code="000"
+        while [ "$code" != "404" ] && [ "$code" != "200" ]; do
+          code="$(curl --silent --output /dev/null --write-out '%{http_code}' http://java-api:8080/api/v1/valuations/999999 || true)"
+          attempts=$((attempts + 1))
+          if [ "$attempts" -ge 60 ]; then
+            echo "YIELDSCOPE API did not become ready." >&2
+            exit 1
+          fi
+          sleep 2
+        done
+        echo "Submitting sample valuation request..."
+        curl --fail --show-error --silent -X POST http://java-api:8080/api/v1/valuations \
+          -H 'Content-Type: application/json' \
+          --data-binary @/tmp/api_valuation_request.json
+        echo
+        echo "YIELDSCOPE sample valuation completed."
+    restart: "no"

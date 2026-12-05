@@ -1,21 +1,21 @@
-# Publish the complete YIELDSCOPE project
+# GitHub upload guide
 
-Repository: https://github.com/rhaiya1256/YIELDSCOPE
+The public repository is https://github.com/rhaiya1256/YIELDSCOPE.
 
-The complete source project, datasets, model artifacts, tests and deployment files are included in the companion archive `YIELDSCOPE_GITHUB_UPLOAD_KIT.zip`.
+To place the complete extracted project into that repository using Git:
 
-## Easiest publishing method (Windows)
-1. Download and extract the ZIP.
-2. Open the extracted `YIELDSCOPE` folder.
-3. Double-click `PUBLISH_TO_GITHUB.bat`.
-4. Enter your official college roll number when prompted.
-5. Confirm the file list and approve the Git commit/push.
-6. Copy the full commit SHA printed at the end and submit it with the repository URL to your campus coordinator.
+1. Clone the repository: `git clone https://github.com/rhaiya1256/YIELDSCOPE.git`
+2. Extract the supplied `YIELDSCOPE_FINAL_SUBMISSION.zip`.
+3. Copy the contents of the extracted `YIELDSCOPE` folder into the cloned repository folder, replacing the documentation files with the latest versions in this package.
+4. From the cloned repository folder run:
 
-The script clones this repository, copies the complete project into it, and pushes to `main`. Git for Windows and GitHub authentication via Git Credential Manager are required. If GitHub sign-in opens a browser, complete it using the GitHub account that owns `rhaiya1256/YIELDSCOPE`.
+```bash
+git add .
+git commit -m "Add YIELDSCOPE source, data, tests and deployment files"
+git push origin main
+git rev-parse HEAD
+```
 
-## Important
-- Do not invent the college roll number.
-- The assignment form/coordinator message should include the exact full SHA printed by the script.
-- A commit cannot contain its own SHA in its own files, so the target SHA is supplied separately to the coordinator.
-- After submitting the SHA, do not push any additional commits to `main`.
+5. Put the official college roll number and the final commit SHA into `SUBMISSION.md`, then make one last commit and push. Use the SHA of that final commit in the coordinator submission. Do not push again after submitting the SHA.
+
+The college roll number is intentionally left blank; do not invent it.

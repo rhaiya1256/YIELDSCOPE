@@ -1,0 +1,16 @@
+{
+  "previous_yield_pct": 7.6,
+  "previous_price_rs": 14.0611,
+  "previous_total_trade_value_lakhs": 0.18,
+  "days_since_previous_trade": 1,
+  "prior_observation_count": 5,
+  "prior_5obs_mean_yield_pct": 7.56,
+  "prior_5obs_std_yield_pct": 0.02236067977499787,
+  "prior_5obs_mean_price_rs": 14.191059999999998,
+  "prior_5obs_mean_trade_value_lakhs": 0.758,
+  "_example_context": {
+    "isin": "IN000353C028",
+    "trade_date": "2026-12-01",
+    "note": "Historical example constructed from prior observations for this ISIN; not a recommendation or live valuation."
+  }
+}

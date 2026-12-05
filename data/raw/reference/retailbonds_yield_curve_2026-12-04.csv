@@ -1,0 +1,13 @@
+Tenor Bucket,Tenor (Years),YTM Median (%),Qualified Trades,Raw Trade Count
+3M,0.25,5.8764,4,4
+6M,0.5,6.5294,4,4
+1Y,1.0,6.6391,4,4
+2Y,2.0,6.9694,35,38
+3Y,3.0,7.0693,10,11
+5Y,5.0,7.2661,51,57
+7Y,7.0,7.292,30,30
+10Y,10.0,7.2215,17,19
+15Y,15.0,7.3325,36,38
+30Y,30.0,7.7814,41,43
+
+"Source: RetailBonds.in Indian Sovereign Yield Curve, snapshot 2026-12-04. https://retailbonds.in/yield-curve. Licence: CC BY 4.0"

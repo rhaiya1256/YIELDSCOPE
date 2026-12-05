@@ -1,0 +1,67 @@
+{
+  "model_name": "random_forest_lagged_yield_exploratory",
+  "model_version": "0.1.0-exploratory",
+  "target": "weighted_average_yield_pct",
+  "features": [
+    "previous_yield_pct",
+    "previous_price_rs",
+    "previous_total_trade_value_lakhs",
+    "days_since_previous_trade",
+    "prior_observation_count",
+    "prior_5obs_mean_yield_pct",
+    "prior_5obs_std_yield_pct",
+    "prior_5obs_mean_price_rs",
+    "prior_5obs_mean_trade_value_lakhs"
+  ],
+  "training_cutoff": "2026-11-25",
+  "calibration_dates": [
+    "2026-11-26",
+    "2026-11-27"
+  ],
+  "nominal_interval_coverage": 0.9,
+  "calibration_absolute_error_quantile_percentage_points": 0.7066019988101413,
+  "training_feature_ranges": {
+    "previous_yield_pct": {
+      "min": 0.1,
+      "max": 18.3676
+    },
+    "previous_price_rs": {
+      "min": 8.1548,
+      "max": 298.905
+    },
+    "previous_total_trade_value_lakhs": {
+      "min": 0.0,
+      "max": 123500.0
+    },
+    "days_since_previous_trade": {
+      "min": 1.0,
+      "max": 9.0
+    },
+    "prior_observation_count": {
+      "min": 1.0,
+      "max": 6.0
+    },
+    "prior_5obs_mean_yield_pct": {
+      "min": 0.1,
+      "max": 18.3676
+    },
+    "prior_5obs_std_yield_pct": {
+      "min": 0.0,
+      "max": 8.176346421538168
+    },
+    "prior_5obs_mean_price_rs": {
+      "min": 8.1548,
+      "max": 298.74899999999997
+    },
+    "prior_5obs_mean_trade_value_lakhs": {
+      "min": 0.0,
+      "max": 80500.0
+    }
+  },
+  "limitations": [
+    "Predicts observed weighted-average YTM for traded bonds; not yet validated as fair value for non-traded bonds.",
+    "Only 11 trading dates are available.",
+    "Prediction interval is exploratory; serial dependence and market shifts may violate exchangeability assumptions.",
+    "A simplified fixed-rate bullet-bond price is calculated downstream by the Java API; advanced bond conventions and historical benchmark-relative spread prediction are not yet implemented."
+  ]
+}

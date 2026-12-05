@@ -1,0 +1,19 @@
+.git
+**/__pycache__
+**/*.pyc
+*.zip
+*.pdf
+image*.webp
+.venv/
+venv/
+backend/target/
+# Exclude raw inputs and derived outputs, but keep the clean model-training input.
+data/raw/
+data/processed/*
+!data/processed/cbm_trades_clean.csv
+reports/
+tests/
+examples/
+models/initial_yield_random_forest.joblib
+scripts/*
+!scripts/compare_lagged_models_all_trades.py

@@ -1,0 +1,12 @@
+{
+  "model_version": "0.1.0-exploratory",
+  "predicted_weighted_average_yield_pct": 7.5899,
+  "exploratory_90_percent_interval_yield_pct": {
+    "lower": 6.8833,
+    "upper": 8.2965
+  },
+  "input_outside_training_feature_range": false,
+  "out_of_range_features": [],
+  "status": "EXPLORATORY_ONLY",
+  "warning": "This model predicts observed yields for bonds with prior trade history. It is not yet validated as fair-value pricing for non-traded bonds. The interval is not a production guarantee under changing market conditions."
+}

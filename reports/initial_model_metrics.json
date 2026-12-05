@@ -1,0 +1,63 @@
+{
+  "experiment": "chronological exploratory YTM regression",
+  "target": "target_weighted_average_yield_pct",
+  "features_numeric": [
+    "previous_yield_pct",
+    "previous_price_rs",
+    "previous_total_trade_value_lakhs",
+    "prior_observation_count",
+    "days_since_previous_trade",
+    "prior_5obs_mean_yield_pct",
+    "prior_5obs_std_yield_pct",
+    "prior_5obs_mean_price_rs",
+    "prior_5obs_mean_trade_value_lakhs",
+    "coupon_rate_ntrp_pct",
+    "remaining_maturity_years_ntrp",
+    "face_value_ntrp_rs"
+  ],
+  "features_categorical": [
+    "instrument_type_ntrp",
+    "coupon_frequency_ntrp",
+    "day_count_convention_ntrp",
+    "listing_status_ntrp"
+  ],
+  "date_split": {
+    "train": "through 2026-11-25",
+    "calibration": [
+      "2026-11-26",
+      "2026-11-27"
+    ],
+    "test": [
+      "2026-11-30",
+      "2026-12-01"
+    ]
+  },
+  "rows": {
+    "train": 837,
+    "calibration": 321,
+    "test": 338
+  },
+  "random_forest": {
+    "mae_percentage_points": 0.2455252252960327,
+    "rmse_percentage_points": 0.41313265985393327,
+    "r2": 0.9559655937065219
+  },
+  "previous_yield_baseline": {
+    "mae_percentage_points": 0.23418668639053256,
+    "rmse_percentage_points": 0.4549488297840686,
+    "r2": 0.9466003769250231
+  },
+  "conformal": {
+    "nominal_coverage": 0.9,
+    "calibration_abs_error_quantile": 0.5011194285558691,
+    "test_empirical_coverage": 0.8905325443786982,
+    "test_mean_interval_width_percentage_points": 1.0022388571117382
+  },
+  "limitations": [
+    "Only 11 trading dates are available; this is an exploratory prototype.",
+    "Labels exist only on dates/instruments with reported trades, not on all illiquid instruments.",
+    "The NTRP reference report is a supplementary source and has only partial ISIN overlap.",
+    "The historical benchmark curve is not available for each trade date, so this experiment predicts YTM, not benchmark-relative credit spread.",
+    "The split conformal interval is empirically evaluated on a small, time-ordered sample; market non-stationarity can invalidate exchangeability assumptions."
+  ]
+}

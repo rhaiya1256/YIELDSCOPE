@@ -1,24 +1,21 @@
-# Publish the complete YIELDSCOPE source tree
+# Publish the complete YIELDSCOPE project
 
 Repository: https://github.com/rhaiya1256/YIELDSCOPE
 
-The repository has the README, SUBMISSION, AI assistance audit and upload checklist committed. To add the full Java/Python source tree, tests, examples, data and Docker setup from the supplied ZIP:
+The complete source project, datasets, model artifacts, tests and deployment files are included in the companion archive `YIELDSCOPE_GITHUB_UPLOAD_KIT.zip`.
 
-1. Download and extract `YIELDSCOPE_FINAL_GITHUB_READY.zip`.
-2. Clone the repository:
-   ```powershell
-   git clone https://github.com/rhaiya1256/YIELDSCOPE.git
-   ```
-3. Copy the **contents** of the extracted `YIELDSCOPE` folder into the cloned `YIELDSCOPE` folder, allowing the files to replace the existing README and documentation with the same current versions.
-4. From the cloned repository folder, run:
-   ```powershell
-   git add .
-   git status
-   git commit -m "Add YIELDSCOPE source, dataset, tests and deployment files"
-   git push origin main
-   git rev-parse HEAD
-   ```
+## Easiest publishing method (Windows)
+1. Download and extract the ZIP.
+2. Open the extracted `YIELDSCOPE` folder.
+3. Double-click `PUBLISH_TO_GITHUB.bat`.
+4. Enter your official college roll number when prompted.
+5. Confirm the file list and approve the Git commit/push.
+6. Copy the full commit SHA printed at the end and submit it with the repository URL to your campus coordinator.
 
-The printed SHA is the commit to record after you have entered your official college roll number in `SUBMISSION.md`. If you edit `SUBMISSION.md` to add the roll number after the first push, commit and push that final edit, then run `git rev-parse HEAD` again and submit the newer SHA.
+The script clones this repository, copies the complete project into it, and pushes to `main`. Git for Windows and GitHub authentication via Git Credential Manager are required. If GitHub sign-in opens a browser, complete it using the GitHub account that owns `rhaiya1256/YIELDSCOPE`.
 
-Do not invent the roll number. After sending the final SHA to the coordinator, do not push additional commits to the submitted branch.
+## Important
+- Do not invent the college roll number.
+- The assignment form/coordinator message should include the exact full SHA printed by the script.
+- A commit cannot contain its own SHA in its own files, so the target SHA is supplied separately to the coordinator.
+- After submitting the SHA, do not push any additional commits to `main`.
